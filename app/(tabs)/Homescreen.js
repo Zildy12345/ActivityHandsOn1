@@ -1,4 +1,3 @@
-import React from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 export default function HomeScreen() {
@@ -6,23 +5,19 @@ export default function HomeScreen() {
     <ScrollView style={styles.container}>
 
       {/* Header */}
-      <Text style={styles.header}>☕ Tapioca Twist</Text>
+      <Text style={styles.header}>☕ Tapioca Twist Coffee</Text>
       <Text style={styles.subHeader}>Fresh Coffee & Milk Tea</Text>
 
       {/* Featured Section */}
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>🔥 Featured Drink</Text>
-        <Text style={styles.featuredName}>Caramel Latte</Text>
+        <Text style={styles.title}>🔥 Featured Drink</Text>
+        <Text style={styles.featured}>Caramel Latte</Text>
         <Text style={styles.price}>₱120</Text>
-
-        <TouchableOpacity style={styles.orderBtn}>
-          <Text style={styles.orderText}>Order Now</Text>
-        </TouchableOpacity>
       </View>
 
-      {/* Menu Categories */}
+      {/* Menu */}
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Menu</Text>
+        <Text style={styles.title}>Menu</Text>
 
         <View style={styles.menuGrid}>
           <View style={styles.menuItem}><Text style={styles.menuText}>Espresso</Text></View>
@@ -33,11 +28,19 @@ export default function HomeScreen() {
       </View>
 
       {/* Contact */}
-      <View style={styles.contactBox}>
-        <Text style={styles.sectionTitle}>Contact Us</Text>
-        <Text style={styles.contactText}>📍 Surigao City, Boulevard</Text>
-        <Text style={styles.contactText}>📞 0912-345-6789</Text>
+      <View style={styles.card}>
+        <Text style={styles.title}>Contact Us</Text>
+        <Text style={styles.text}>📍 Cagayan de Oro City</Text>
+        <Text style={styles.text}>📞 0912-345-6789</Text>
       </View>
+
+      {/* Button */}
+      <TouchableOpacity
+        style={styles.button}
+        onPress={() => alert('Coming soon!')}
+      >
+        <Text style={styles.buttonText}>Order Now</Text>
+      </TouchableOpacity>
 
     </ScrollView>
   );
@@ -48,6 +51,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#f5f3ef',
     padding: 20,
+    marginTop: 40,
   },
 
   header: {
@@ -59,56 +63,42 @@ const styles = StyleSheet.create({
 
   subHeader: {
     textAlign: 'center',
-    marginBottom: 20,
     color: '#7a5c5c',
-  },
-
-  card: {
-    backgroundColor: '#fff',
-    padding: 20,
-    borderRadius: 15,
     marginBottom: 20,
-    elevation: 5, // Android shadow
-  },
-
-  cardTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    marginBottom: 10,
-  },
-
-  featuredName: {
-    fontSize: 22,
-    fontWeight: 'bold',
-    color: '#6f4e37',
-  },
-
-  price: {
-    fontSize: 18,
-    marginVertical: 10,
-    color: '#333',
-  },
-
-  orderBtn: {
-    backgroundColor: '#6f4e37',
-    padding: 12,
-    borderRadius: 10,
-    alignItems: 'center',
-  },
-
-  orderText: {
-    color: '#fff',
-    fontWeight: 'bold',
   },
 
   section: {
     marginBottom: 20,
   },
 
-  sectionTitle: {
+  card: {
+    backgroundColor: '#fff',
+    padding: 15,
+    borderRadius: 12,
+    marginBottom: 20,
+    elevation: 4,
+  },
+
+  title: {
     fontSize: 20,
     fontWeight: 'bold',
-    marginBottom: 10,
+    marginBottom: 8,
+  },
+
+  text: {
+    fontSize: 15,
+    marginTop: 3,
+  },
+
+  featured: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: '#6f4e37',
+  },
+
+  price: {
+    fontSize: 16,
+    marginTop: 5,
   },
 
   menuGrid: {
@@ -118,29 +108,31 @@ const styles = StyleSheet.create({
   },
 
   menuItem: {
-    backgroundColor: '#fff',
     width: '48%',
-    padding: 15,
+    backgroundColor: '#fff',
+    padding: 12,
     borderRadius: 10,
     marginBottom: 10,
     elevation: 3,
+    alignItems: 'center',
   },
 
   menuText: {
-    textAlign: 'center',
     fontWeight: 'bold',
     color: '#4b2e2e',
   },
 
-  contactBox: {
-    backgroundColor: '#fff',
+  button: {
+    backgroundColor: '#6f4e37',
     padding: 15,
-    borderRadius: 10,
-    elevation: 3,
+    borderRadius: 12,
+    alignItems: 'center',
+    marginTop: 10,
   },
 
-  contactText: {
-    fontSize: 14,
-    marginTop: 5,
+  buttonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: 'bold',
   },
 });
